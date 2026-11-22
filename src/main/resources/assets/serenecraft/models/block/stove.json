@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "serenecraft:block/stove_front",
+    "side": "serenecraft:block/stove_side",
+    "top": "serenecraft:block/stove_top"
+  }
+}

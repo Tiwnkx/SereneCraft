@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "serenecraft:raw_dumplings"
+  },
+  "result": "serenecraft:dumplings",
+  "experience": 0.35,
+  "cookingtime": 120
+}

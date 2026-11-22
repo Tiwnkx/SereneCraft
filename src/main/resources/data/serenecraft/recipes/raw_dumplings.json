@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "serenecraft:cooked_rice"
+    },
+    {
+      "item": "serenecraft:chopped_scallion"
+    },
+    {
+      "item": "minecraft:chicken"
+    }
+  ],
+  "result": {
+    "item": "serenecraft:raw_dumplings",
+    "count": 2
+  }
+}

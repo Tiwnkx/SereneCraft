@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "serenecraft:cooked_rice"
+    },
+    {
+      "item": "serenecraft:chili_flakes"
+    },
+    {
+      "item": "serenecraft:chopped_scallion"
+    }
+  ],
+  "result": {
+    "item": "serenecraft:fried_rice"
+  }
+}

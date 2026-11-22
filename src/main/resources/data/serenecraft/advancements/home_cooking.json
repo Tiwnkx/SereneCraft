@@ -1,0 +1,31 @@
+{
+  "parent": "serenecraft:root",
+  "display": {
+    "icon": {
+      "item": "serenecraft:fried_rice"
+    },
+    "title": {
+      "translate": "advancements.serenecraft.home_cooking.title"
+    },
+    "description": {
+      "translate": "advancements.serenecraft.home_cooking.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has_item": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "serenecraft:fried_rice"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

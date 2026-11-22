@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "serenecraft:block/rice_crop_stage6"
+  }
+}
