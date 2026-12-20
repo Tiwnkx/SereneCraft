@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[1] / "src" / "main" / "resources"
+ROOT = Path(r"D:\Documents\deepseek-harness\default-workspace\serenecraft\src\main\resources")
 A = ROOT / "assets" / "serenecraft"
 D = ROOT / "data" / "serenecraft"
 M = ROOT / "data" / "minecraft"
