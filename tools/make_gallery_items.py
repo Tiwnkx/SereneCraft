@@ -58,7 +58,8 @@ SECTIONS = [
 
 
 def font(name: str, px: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(f"C:/Windows/Fonts/{name}", px * S)
+    import fonts
+    return fonts.truetype(name, px * S)
 
 
 def main() -> None:
