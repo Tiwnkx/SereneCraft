@@ -44,9 +44,11 @@ PROBE_MODE = "ffprobe"  # downgraded to "ffmpeg" when ffprobe.exe is absent
 
 W, H, FPS = 1920, 1080, 30
 
-FONT_BD = r"C:\Windows\Fonts\msyhbd.ttc"
-FONT_RG = r"C:\Windows\Fonts\msyh.ttc"
-FONT_MONO = r"C:\Windows\Fonts\consola.ttf"
+import fonts
+
+FONT_BD = fonts.FONT_BD
+FONT_RG = fonts.FONT_RG
+FONT_MONO = fonts.FONT_MONO
 
 BG = (14, 26, 30)
 CREAM = (246, 236, 207)
@@ -138,12 +140,7 @@ NORMALISE = (
 
 
 def find_font(preferred: str, size: int) -> ImageFont.FreeTypeFont:
-    for path in (preferred, FONT_BD, FONT_RG):
-        try:
-            return ImageFont.truetype(path, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
+    return fonts.truetype(preferred, size)
 
 
 def render_card(card_id: str) -> Image.Image:
