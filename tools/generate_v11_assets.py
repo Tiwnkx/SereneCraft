@@ -9,7 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-ROOT = Path(r"D:\Documents\deepseek-harness\default-workspace\serenecraft\src\main\resources")
+ROOT = Path(__file__).resolve().parents[1] / "src" / "main" / "resources"
 A = ROOT / "assets" / "serenecraft"
 D = ROOT / "data" / "serenecraft"
 M = ROOT / "data" / "minecraft"
@@ -216,7 +216,25 @@ for kind in ("tomato", "cucumber"):
 # --------------------------------------------------------------------------
 # boss texture: tinted vanilla zombie skin (64x64)
 # --------------------------------------------------------------------------
-client_jar = Path(r"C:\Users\jinch\.gradle\caches\forge_gradle\minecraft_repo\versions\1.20.1\client-extra.jar")
+def find_client_jar() -> Path:
+    """Locate the 1.20.1 client jar: env override, gradle cache, or launcher profile."""
+    import os
+    env = os.environ.get("MINECRAFT_CLIENT_JAR")
+    if env:
+        p = Path(env)
+        if p.is_file():
+            return p
+    rel = Path("caches/forge_gradle/minecraft_repo/versions/1.20.1/client-extra.jar")
+    for base in (Path.home() / ".gradle", Path.home() / "AppData" / "Local" / "forge_gradle"):
+        p = base / rel
+        if p.is_file():
+            return p
+    raise SystemExit(
+        "未找到 1.20.1 客户端 jar：请设置环境变量 MINECRAFT_CLIENT_JAR 指向 client-extra.jar"
+    )
+
+
+client_jar = find_client_jar()
 with zipfile.ZipFile(client_jar) as z:
     raw = z.read("assets/minecraft/textures/entity/zombie/zombie.png")
 base = Image.open(__import__("io").BytesIO(raw)).convert("RGBA")
