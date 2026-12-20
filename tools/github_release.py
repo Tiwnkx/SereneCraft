@@ -20,7 +20,7 @@ UPLOAD = "https://uploads.github.com"
 TAG = "v1.0.0"
 NAME = "SereneCraft 1.0.0"
 
-BASE = Path(r"D:\Documents\deepseek-harness\default-workspace\serenecraft")
+BASE = Path(__file__).resolve().parents[1]
 MARKDOWN = BASE / "promo" / "modrinth" / "github-release-1.0.0.md"
 ASSETS = [
     (BASE / "promo" / "modrinth" / "serenecraft-1.0.0.jar", "application/java-archive"),
