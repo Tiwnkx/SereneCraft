@@ -331,7 +331,8 @@ def make_social(icon: Image.Image) -> Image.Image:
 
     # text
     def font(name: str, px: int):
-        return ImageFont.truetype(f"C:/Windows/Fonts/{name}", px * ss)
+        import fonts
+        return fonts.truetype(name, px * ss)
 
     title_font = font("segoeuib.ttf", 92)
     sub_font = font("segoeui.ttf", 30)
