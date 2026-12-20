@@ -25,9 +25,11 @@ FPS = 30
 DURATION = 8.0
 TOTAL = int(round(FPS * DURATION))
 
-FONT_BD = r"C:\Windows\Fonts\msyhbd.ttc"
-FONT_RG = r"C:\Windows\Fonts\msyh.ttc"
-FONT_MONO = r"C:\Windows\Fonts\consola.ttf"
+import fonts
+
+FONT_BD = fonts.FONT_BD
+FONT_RG = fonts.FONT_RG
+FONT_MONO = fonts.FONT_MONO
 
 CREAM = (246, 236, 207)
 ORANGE = (255, 198, 80)
@@ -80,7 +82,7 @@ def seg(t: float, start: float, end: float) -> float:
 
 
 def load_font(path: str, size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(path, size)
+    return fonts.truetype(path, size)
 
 
 def load_tex(name: str) -> Image.Image:
