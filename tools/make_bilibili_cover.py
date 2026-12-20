@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ROOT = Path(r"D:\Documents\deepseek-harness\default-workspace\serenecraft")
+ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "promo"
 OUT.mkdir(exist_ok=True)
 
