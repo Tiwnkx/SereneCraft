@@ -20,9 +20,11 @@ TEX = ROOT.parent / "serenecraft-1.0-build" / "src" / "main" / "resources" / "as
 W, H = 320, 180
 SCALE = 6  # 320*6 = 1920, 180*6 = 1080
 
-FONT_BD = r"C:\Windows\Fonts\msyhbd.ttc"
-FONT_EN = r"C:\Windows\Fonts\segoeuib.ttf"
-FONT_EN_RG = r"C:\Windows\Fonts\segoeui.ttf"
+import fonts
+
+FONT_BD = fonts.FONT_BD
+FONT_EN = fonts.FONT_EN
+FONT_EN_RG = fonts.FONT_EN_RG
 
 CREAM = (236, 223, 176)
 CREAM_DK = (200, 186, 140)
@@ -36,7 +38,7 @@ DARK2 = (24, 48, 42)
 
 def stamp_text(im: Image.Image, xy, text, font_path, px, color, anchor="la", shadow=None, thresh=105):
     """把文字渲染成硬边像素（阈值化去掉抗锯齿），再贴上画布。"""
-    f = ImageFont.truetype(font_path, px)
+    f = fonts.truetype(font_path, px)
     mask = Image.new("L", im.size, 0)
     ImageDraw.Draw(mask).text(xy, text, font=f, fill=255, anchor=anchor)
     mask = mask.point(lambda v: 255 if v >= thresh else 0)
