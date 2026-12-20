@@ -10,15 +10,17 @@ OUT = ROOT / "promo"
 OUT.mkdir(exist_ok=True)
 
 W, H = 1920, 1080
-FONT_BD = r"C:\Windows\Fonts\msyhbd.ttc"
-FONT_RG = r"C:\Windows\Fonts\msyh.ttc"
-FONT_MONO = r"C:\Windows\Fonts\consola.ttf"
+import fonts
+
+FONT_BD = fonts.FONT_BD
+FONT_RG = fonts.FONT_RG
+FONT_MONO = fonts.FONT_MONO
 
 random.seed(11)
 
 
 def font(path, size):
-    return ImageFont.truetype(path, size)
+    return fonts.truetype(path, size)
 
 
 f_chip = font(FONT_BD, 30)
